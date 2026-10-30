@@ -123,7 +123,7 @@ void spawnPiece() {
   if (checkCollision(pieceX, pieceY, shape)) {
     // Game Over condition
     tft.fillScreen(ST7735_RED);
-    tft.setCursor(30, 60);
+    tft.setCursor(20, 60);
     tft.setTextColor(ST7735_WHITE);
     tft.setTextSize(2);
     tft.println("GAME OVER");
