@@ -1,0 +1,51 @@
+# Arduino CLI / IDE build output
+/build/
+/.arduinoIDE/
+
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# ESP-IDF generated files
+/sdkconfig
+/sdkconfig.old
+/sdkconfig.backup
+/managed_components/
+
+# Common generated build directories and compiler artifacts
+cmake-build-*/
+Debug/
+Release/
+*.o
+*.a
+*.elf
+*.hex
+*.eep
+*.bin
+*.uf2
+*.map
+*.lst
+
+# Local VS Code state; keep shareable project configuration
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Local credentials (commit example/template files instead)
+arduino_secrets.h
+secrets.h
+credentials.h
+wifi_config.h
+.env
+.env.*
+!.env.example
+
+# OS and editor temporary files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
