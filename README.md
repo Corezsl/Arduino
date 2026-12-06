@@ -26,6 +26,11 @@ Carrier-modulated laser and transimpedance amplifier for Beer–Lambert optical 
 **Platform:** Arduino Uno/Nano | **Sensors:** MQ-2, MQ-135 gas sensors  
 Multi-gas VOC array with baseline resistance filtering and hysteresis exhaust-fan relay control. Tracks clean-air baseline, applies low-pass and baseline-drift filters, and drives the fan with 30 s minimum on-time and 0.70/0.85 hysteresis thresholds. Fail-safe with ADC fault detection.
 
+### [Vibration Anomaly Detection (Edge AI)](./Instrumentation/Edge%20AI/Vibration%20Anomaly%20Detection/)
+
+**Platform:** ESP32-S3 | **Sensors:** MPU6050 triaxial accelerometer  
+On-device mechanical anomaly detector using real-time FFT feature extraction (spectral RMS, peak frequency, kurtosis) and an INT8 quantized autoencoder. Flags abnormal vibration patterns without cloud connectivity; requires a trained model for production use.
+
 ## Project Structure
 
 ```
