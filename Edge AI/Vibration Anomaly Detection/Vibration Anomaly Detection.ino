@@ -1,9 +1,12 @@
 /*
   Vibration Anomaly Detection (Edge AI) for ESP32-S3
   
-  On-device MPU6050 triaxial FFT feature extractor with INT8 autoencoder
+  On-device MPU6050 triaxial feature extractor with INT8 autoencoder
   for flagging mechanical anomalies. Uses spectral RMS, peak frequency,
   and kurtosis as anomaly indicators.
+
+  Placeholder: no FFT is computed (peak frequency is mocked) and the
+  autoencoder uses demo weights. See README.md before relying on the output.
   
   Serial: 115200 baud | MPU6050: I2C (SDA=8, SCL=9)
   Commands: START, STOP, BASELINE, STATUS, ANOMALY_THRESHOLD <0-100>

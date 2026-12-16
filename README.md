@@ -26,22 +26,35 @@ Carrier-modulated laser and transimpedance amplifier for Beer–Lambert optical 
 **Platform:** Arduino Uno/Nano | **Sensors:** MQ-2, MQ-135 gas sensors  
 Multi-gas VOC array with baseline resistance filtering and hysteresis exhaust-fan relay control. Tracks clean-air baseline, applies low-pass and baseline-drift filters, and drives the fan with 30 s minimum on-time and 0.70/0.85 hysteresis thresholds. Fail-safe with ADC fault detection.
 
-### [Vibration Anomaly Detection (Edge AI)](./Instrumentation/Edge%20AI/Vibration%20Anomaly%20Detection/)
+## Edge AI Sketches
+
+On-device sensing and inference for ESP32-S3 boards. These run without cloud connectivity.
+
+### [Tap Classifier](./Edge%20AI/Tap%20Classifier/)
+
+**Platform:** ESP32-S3 | **Sensors:** INMP441 I²S MEMS microphone  
+Listens to the short sound of a tap and guesses whether the object is plastic, metal, or wood. Uses a 1024-point FFT for centroid, peak, and band-ratio features, plus envelope decay. A naive Bayes model learns on the device from labeled taps, and fixed rules are used until enough training taps are recorded. Not yet tested on hardware; rule thresholds are unvalidated.
+
+### [Vibration Anomaly Detection](./Edge%20AI/Vibration%20Anomaly%20Detection/)
 
 **Platform:** ESP32-S3 | **Sensors:** MPU6050 triaxial accelerometer  
-On-device mechanical anomaly detector using real-time FFT feature extraction (spectral RMS, peak frequency, kurtosis) and an INT8 quantized autoencoder. Flags abnormal vibration patterns without cloud connectivity; requires a trained model for production use.
+Anomaly detector scaffold that computes per-axis RMS and kurtosis and scores them with an INT8 autoencoder. The FFT and autoencoder are placeholders (mock peak frequency, demo weights), so it does not yet detect anomalies reliably. See the sketch README before use.
 
 ## Project Structure
 
 ```
-Instrumentation/
-├── Compression Logger/        # Force–displacement data logger
-├── pidreagentsolver/          # PID reagent doser
-├── Laser Turbidimeter/        # Optical turbidity meter
-└── Gas Chamber Monitor/       # Exhaust fan with gas monitoring
+Edge AI/
+├── Tap Classifier/                # Acoustic material classifier (ESP32-S3)
+└── Vibration Anomaly Detection/   # Vibration anomaly scaffold (ESP32-S3)
 
-Component Experimentation/    # Library and sensor tests
-tetris/                       # Example projects
+Instrumentation/
+├── Compression Logger/            # Force–displacement data logger
+├── Gas Chamber Monitor/           # Exhaust fan with gas monitoring
+├── Laser Turbidimeter/            # Optical turbidity meter
+└── pidreagentsolver/              # PID reagent doser
+
+Component Experimentation/         # Library and sensor tests
+tetris/                            # Tetris sketch
 ```
 
 ## Common Features
@@ -61,8 +74,11 @@ Each sketch targets a specific board. Identify the FQBN and compile:
 # Arduino Uno/Nano
 arduino-cli compile --fqbn arduino:avr:uno path/to/sketch
 
-# ESP32
+# ESP32 (classic)
 arduino-cli compile --fqbn esp32:esp32:esp32 path/to/sketch
+
+# ESP32-S3 with native USB CDC enabled
+arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc path/to/sketch
 ```
 
 Then upload:
