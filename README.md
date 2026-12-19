@@ -28,7 +28,7 @@ Multi-gas VOC array with baseline resistance filtering and hysteresis exhaust-fa
 
 ## Edge AI Sketches
 
-On-device sensing and inference for ESP32-S3 boards. These run without cloud connectivity.
+On-device sensing and inference for ESP32-S3 and ESP32-CAM boards. These run without cloud connectivity.
 
 ### [Tap Classifier](./Edge%20AI/Tap%20Classifier/)
 
@@ -40,12 +40,18 @@ Listens to the short sound of a tap and guesses whether the object is plastic, m
 **Platform:** ESP32-S3 | **Sensors:** MPU6050 triaxial accelerometer  
 Anomaly detector scaffold that computes per-axis RMS and kurtosis and scores them with an INT8 autoencoder. The FFT and autoencoder are placeholders (mock peak frequency, demo weights), so it does not yet detect anomalies reliably. See the sketch README before use.
 
+### [Defect Inspector](./Edge%20AI/Defect%20Inspector/)
+
+**Platform:** ESP32-CAM | **Sensors:** OV2640 camera (AI Thinker ESP32-CAM)  
+Fixed-camera parts counter that tracks items on a table in real time and flags scratches and spots on each item. Uses background subtraction and connected-region analysis on QVGA grayscale frames. Classical thresholding, not a trained model. Not yet tested on hardware; thresholds need tuning on real parts.
+
 ## Project Structure
 
 ```
 Edge AI/
 ├── Tap Classifier/                # Acoustic material classifier (ESP32-S3)
-└── Vibration Anomaly Detection/   # Vibration anomaly scaffold (ESP32-S3)
+├── Vibration Anomaly Detection/   # Vibration anomaly scaffold (ESP32-S3)
+└── Defect Inspector/              # Item counter and surface defect checker (ESP32-CAM)
 
 Instrumentation/
 ├── Compression Logger/            # Force–displacement data logger
@@ -79,6 +85,9 @@ arduino-cli compile --fqbn esp32:esp32:esp32 path/to/sketch
 
 # ESP32-S3 with native USB CDC enabled
 arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc path/to/sketch
+
+# ESP32-CAM (AI Thinker)
+arduino-cli compile --fqbn esp32:esp32:esp32cam path/to/sketch
 ```
 
 Then upload:
