@@ -45,6 +45,15 @@ Anomaly detector scaffold that computes per-axis RMS and kurtosis and scores the
 **Platform:** ESP32-CAM | **Sensors:** OV2640 camera (AI Thinker ESP32-CAM)  
 Fixed-camera parts counter that tracks items on a table in real time and flags scratches and spots on each item. Uses background subtraction and connected-region analysis on QVGA grayscale frames. Classical thresholding, not a trained model. Not yet tested on hardware; thresholds need tuning on real parts.
 
+## Material Recognition Sketches
+
+Sensing for measuring the shape and surface of physical objects.
+
+### [LiDar Surface Scanner](./Material%20Recognition/LiDar%20Surface%20Scanner/)
+
+**Platform:** ESP32 | **Sensors:** TF-Luna LiDAR, pan and tilt servos  
+Pan-tilt scanner that sweeps a single-point LiDAR over a serpentine grid and outputs an XYZ point cloud as CSV. Takes the median of short reading bursts per point and rejects weak or overexposed returns. Not yet tested on hardware; uses servos rather than steppers and needs calibration.
+
 ## Project Structure
 
 ```
@@ -52,6 +61,9 @@ Edge AI/
 ├── Tap Classifier/                # Acoustic material classifier (ESP32-S3)
 ├── Vibration Anomaly Detection/   # Vibration anomaly scaffold (ESP32-S3)
 └── Defect Inspector/              # Item counter and surface defect checker (ESP32-CAM)
+
+Material Recognition/
+└── LiDar Surface Scanner/         # Pan-tilt LiDAR point cloud scanner (ESP32)
 
 Instrumentation/
 ├── Compression Logger/            # Force–displacement data logger
